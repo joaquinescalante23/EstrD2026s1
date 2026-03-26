@@ -65,7 +65,7 @@ lasDeLongitudMayorA y (x:xs) = if longitud x > y
 
 -- 11. Dados una lista y un elemento, devuelve una lista con ese elemento agregado al final de la lista.
 agregarAlFinal :: [a] -> a -> [a]
-agregarAlFinal []     y = y :[]
+agregarAlFinal []     y = (y:[])
 agregarAlFinal (x:xs) y = x : agregarAlFinal xs y
 
 -- 12. Dadas dos listas devuelve la lista con todos los elementos de la primera lista y todos los 
@@ -73,7 +73,7 @@ agregarAlFinal (x:xs) y = x : agregarAlFinal xs y
 agregar :: [a] -> [a] -> [a]
 agregar [] 	   y  = y
 agregar x     []  = x
-agregar (x:xs) y  = agregar xs (x:y) 
+agregar (x:xs) y  = x : agregar xs y
 
 -- 13. Dada una lista devuelve la lista con los mismos elementos de atrás para adelante. Definida en Haskell como reverse. 
 reversa :: [a] -> [a]
